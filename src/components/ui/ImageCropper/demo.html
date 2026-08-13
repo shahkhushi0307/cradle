@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cradle Image Cropper Demo</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cradle-bg, #05070d);
+      color: var(--cradle-text, #f3f4f6);
+      font-family: var(--cradle-font-body, 'Space Grotesk', system-ui, sans-serif);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 { margin-bottom: 8px; }
+    .subtitle { color: var(--cradle-muted); margin-bottom: 40px; }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+    }
+    .demo-card {
+      background: var(--cradle-surface, #111827);
+      border: 1px solid var(--cradle-border, #374151);
+      border-radius: var(--cradle-radius, 14px);
+      padding: 24px;
+    }
+    .demo-card h3 { margin: 0 0 16px; font-size: 1rem; }
+    .cropper-container { width: 100%; max-width: 480px; margin: 0 auto; }
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--cradle-bg, #05070d);
+      border-radius: var(--cradle-radius-sm, 8px);
+      font-size: 0.875rem;
+      color: var(--cradle-muted);
+      min-height: 40px;
+    }
+    .result img { max-width: 100px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Cradle Image Cropper</h1>
+  <p class="subtitle">Reusable cropper with square, circle, banner modes — zoom, rotate, pan, reset</p>
+
+  <div class="demo-grid">
+    <!-- Square / Avatar -->
+    <div class="demo-card">
+      <h3>Square (Avatar)</h3>
+      <div class="cropper-container" id="avatar-cropper"></div>
+      <div class="result" id="avatar-result">Crop result will appear here</div>
+    </div>
+
+    <!-- Circle / Profile -->
+    <div class="demo-card">
+      <h3>Circle (Profile)</h3>
+      <div class="cropper-container" id="circle-cropper"></div>
+      <div class="result" id="circle-result">Crop result will appear here</div>
+    </div>
+
+    <!-- Banner / Cover -->
+    <div class="demo-card">
+      <h3>Banner (Cover)</h3>
+      <div class="cropper-container" id="banner-cropper"></div>
+      <div class="result" id="banner-result">Crop result will appear here</div>
+    </div>
+
+    <!-- 4:3 / Project Cover -->
+    <div class="demo-card">
+      <h3>4:3 (Project Cover)</h3>
+      <div class="cropper-container" id="cover-cropper"></div>
+      <div class="result" id="cover-result">Crop result will appear here</div>
+    </div>
+  </div>
+
+  <script src="../index.js"></script>
+  <script>
+    // Wait for components to load
+    CradleUI.loadAll().then(() => {
+      // Square cropper for avatar
+      const avatarCropper = CradleImageCropper.create({
+        aspectRatio: 'square',
+        onCrop: (blob) => {
+          const url = URL.createObjectURL(blob);
+          document.getElementById('avatar-result').innerHTML = `<img src="${url}" alt="Cropped avatar">`;
+        }
+      });
+      document.getElementById('avatar-cropper').appendChild(avatarCropper);
+
+      // Circle cropper for profile
+      const circleCropper = CradleImageCropper.create({
+        aspectRatio: 'circle',
+        onCrop: (blob) => {
+          const url = URL.createObjectURL(blob);
+          document.getElementById('circle-result').innerHTML = `<img src="${url}" alt="Cropped profile" style="border-radius: 50%">`;
+        }
+      });
+      document.getElementById('circle-cropper').appendChild(circleCropper);
+
+      // Banner cropper for cover
+      const bannerCropper = CradleImageCropper.create({
+        aspectRatio: 'banner',
+        onCrop: (blob) => {
+          const url = URL.createObjectURL(blob);
+          document.getElementById('banner-result').innerHTML = `<img src="${url}" alt="Cropped banner">`;
+        }
+      });
+      document.getElementById('banner-cropper').appendChild(bannerCropper);
+
+      // 4:3 cropper for project cover
+      const coverCropper = CradleImageCropper.create({
+        aspectRatio: '4:3',
+        onCrop: (blob) => {
+          const url = URL.createObjectURL(blob);
+          document.getElementById('cover-result').innerHTML = `<img src="${url}" alt="Cropped cover">`;
+        }
+      });
+      document.getElementById('cover-cropper').appendChild(coverCropper);
+    });
+  </script>
+</body>
+</html>
